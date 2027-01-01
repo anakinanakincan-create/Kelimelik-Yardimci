@@ -1,0 +1,34 @@
+name: Kelimelik APK
+
+on:
+  workflow_dispatch:
+  push:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Projeyi indir
+        uses: actions/checkout@v4
+
+      - name: Java kur
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: ZIP dosyasını aç
+        run: |
+          unzip KelimelikYardimci_Android_Alpha.zip -d project
+
+      - name: APK oluştur
+        run: |
+          cd project/KelimelikYardimci
+          gradle assembleDebug
+
+      - name: APK yükle
+        uses: actions/upload-artifact@v4
+        with:
+          name: Kelimelik-APK
+          path: project/**/build/outputs/apk/debug/*.apk
